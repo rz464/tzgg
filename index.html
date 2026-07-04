@@ -156,69 +156,27 @@
                     <h3>Java 跨版本</h3>
                     <p>支持多版本进入，无需单独适配</p>
                 </div>
-                <div                <div class="ip-text" id="ip">rzmc.cc.cd</div>
-                <button class="copy-btn" onclick="copyIp()">一键复制</button>
-            </div>
-        </div>
-        <div class="status-box">
-            <h2>服务器实时状态</h2>
-            <div class="status-header">
-                <div class="server-icon-container">
-                    <img id="server-icon" class="server-icon" alt="服务器图标" src="https://api.mcsrvstat.us/icon/rzmc.cc.cd" onerror="this.src='https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20/block/grass_block_top.png'" loading="lazy">
-                </div>
-                <div class="status-title">RZ 主服</div>
-            </div>
-            <div class="motd" id="motd">加载服务器简介...</div>
-            <div class="player-count" id="online">加载中...</div>
-            <div class="status-desc" id="status-desc">实时监控中，30秒自动刷新</div>
-        </div>
-        <div class="players-section">
-            <div class="players-header">
-                <i class="fas fa-users"></i>
-                <h3>在线玩家</h3>
-                <span class="players-count-badge" id="playersCountBadge">0</span>
-                <button class="refresh-players-btn" id="refreshPlayersBtn" title="刷新玩家列表">
-                    <i class="fas fa-sync-alt"></i>
-                </button>
-            </div>
-            <div class="player-list" id="playerList">
-                <div class="loading-players">加载中...</div>
-            </div>
-        </div>
-
-        <div class="admin-section">
-            <div class="admin-header">
-                <i class="fas fa-shield-alt"></i>
-                <h3>服务器管理员</h3>
-                <span class="admin-badge">2人</span>
-            </div>
-            <div class="admin-item">
-                <img class="admin-avatar" src="https://q1.qlogo.cn/g?b=qq&nk=2858627536&s=100" alt="荣荣头像" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=rongrong'" loading="lazy">
-                <div class="admin-info">
-                    <div class="admin-name">荣荣</div>
-                    <div class="admin-detail">
-                        <span><i class="fab fa-qq"></i> 2858627536</span>
-                        <span><i class="fas fa-gamepad"></i> nmdkkd</span>
-                    </div>
-                </div>
-            </div>
-            <div class="admin-item">
-                <img class="admin-avatar" src="https://q1.qlogo.cn/g?b=qq&nk=2474290536&s=100" alt="臭贝贝头像" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=xiaozi'" loading="lazy">
-                <div class="admin-info">
-                    <div class="admin-name">臭贝贝~</div>
-                    <div class="admin-detail">
-                        <span><i class="fab fa-qq"></i> 2474290536</span>
-                        <span><i class="fas fa-gamepad"></i> 61348</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="feature">
-            <h2>服务器状态</h2>
-            <div class="feature-list">
                 <div class="feature-item">
-                    <h3>Java 跨版本</h3>
-                    <p>支持多版本进入，无需单独适配</p>
+                    <h3>子服状态</h3>
+                    <div style="text-align:center; margin-top:10px;">
+                        <img id="sub-icon" src="https://api.mcsrvstat.us/icon/rzmc.owo.vin" onerror="this.src='https://raw.githubusercontent.com/PrismarineJS/minecraft-assets/master/data/1.20/block/diamond_block.png'" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:2px solid rgba(46,204,113,0.3);" loading="lazy">
+                        <div id="sub-online" style="font-size:16px;font-weight:bold;color:#2ecc71;margin:6px 0 4px;">加载中...</div>
+                        <div id="sub-motd" style="font-size:12px;color:rgba(255,255,255,0.7);">加载子服状态...</div>
+                    </div>
                 </div>
-                <div
+            </div>
+        </div>
+        <div class="qun-box">
+            <h2>加入官方交流群</h2>
+            <button class="qun-btn" onclick="copyGroup()">复制QQ群号 | 929934674</button>
+        </div>
+    </div>
+    <div class="footer">RZ</div>
+</div>
+
+<div class="toast" id="toast">IP 复制成功！</div>
+<audio id="audioPlayer" preload="metadata"></audio>
+
+<script src="js/script.js"></script>
+</body>
+</html>
