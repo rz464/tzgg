@@ -6,31 +6,12 @@
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
 }
-/* 固定背景改为独立合成层，避免滚动时整屏重绘（background-attachment:fixed 是低配设备卡顿主因） */
-.bg-fixed {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: -1;
-    background: url("https://ts1.tc.mm.bing.net/th/id/R-C.c48fecf6dfd8a207ecffb566bd91404b?rik=Y32dGk5k4F1PmA&riu=http%3a%2f%2fimg.netbian.com%2ffile%2f2021%2f0608%2fa5f735becc3790ec88fc8a4036ca65fa.jpg&ehk=EuY3yI4sCjDhXednY9R%2balEA2h8Ja1xgtG%2fRz%2fdI93k%3d&risl=&pid=ImgRaw&r=0") center / cover no-repeat;
-    transform: translate3d(0, 0, 0);
-    backface-visibility: hidden;
-    pointer-events: none;
-}
-.bg-fixed::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: #000;
-    opacity: 0.4;
-}
 body {
-    background-color: #0f1419;
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url("https://ts1.tc.mm.bing.net/th/id/R-C.c48fecf6dfd8a207ecffb566bd91404b?rik=Y32dGk5k4F1PmA&riu=http%3a%2f%2fimg.netbian.com%2ffile%2f2021%2f0608%2fa5f735becc3790ec88fc8a4036ca65fa.jpg&ehk=EuY3yI4sCjDhXednY9R%2balEA2h8Ja1xgtG%2fRz%2fdI93k%3d&risl=&pid=ImgRaw&r=0");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
     color: #fff;
     min-height: 100vh;
     padding: 20px 0 100px;
@@ -102,7 +83,7 @@ body {
     cursor: pointer;
     font-size: 15px;
     font-weight: 600;
-    transition: transform .25s ease, background-color .25s ease, box-shadow .25s ease;
+    transition: all 0.3s;
     outline: none;
     user-select: none;
 }
@@ -191,7 +172,7 @@ body {
     padding: 22px;
     text-align: center;
     border: 1px solid rgba(255, 255, 255, 0.15);
-    transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease, border-color .2s ease;
+    transition: all 0.2s ease;
     cursor: pointer;
     outline: none;
     user-select: none;
@@ -237,7 +218,7 @@ body {
     cursor: pointer;
     font-size: 16px;
     font-weight: 600;
-    transition: transform .25s ease, background-color .25s ease, box-shadow .25s ease;
+    transition: all 0.3s;
     outline: none;
     user-select: none;
 }
@@ -285,7 +266,7 @@ body {
     align-items: center;
     justify-content: center;
     box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
-    transition: transform .35s ease, box-shadow .35s ease, background-color .35s ease;
+    transition: all 0.4s ease;
     animation: float 3s ease-in-out infinite;
     overflow: hidden;
     outline: none;
@@ -311,14 +292,14 @@ body {
     font-size: 24px;
     font-weight: bold;
     margin-bottom: 2px;
-    transition: transform .25s ease, background-color .25s ease, box-shadow .25s ease;
+    transition: all 0.3s;
 }
 .music-text {
     font-size: 12px;
     font-weight: 600;
     opacity: 0.9;
     letter-spacing: 0.5px;
-    transition: transform .25s ease, background-color .25s ease, box-shadow .25s ease;
+    transition: all 0.3s;
 }
 .music-float-ball.expanded .music-icon {
     font-size: 22px;
@@ -347,7 +328,7 @@ body {
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
     transform: translateY(120%) scale(0.9);
     opacity: 0;
-    transition: transform .5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity .35s ease;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     pointer-events: none;
     color: #fff;
     max-height: 80vh;
@@ -623,7 +604,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform .25s ease, background-color .25s ease, box-shadow .25s ease;
+    transition: all 0.3s;
     flex-shrink: 0;
     outline: none;
     user-select: none;
@@ -675,10 +656,7 @@ body {
     height: 100%;
     background: linear-gradient(90deg, #2ecc71, #27ae60);
     border-radius: 3px;
-    width: 100%;
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-    will-change: transform;
+    width: 0%;
     pointer-events: none;
 }
 .volume-control {
@@ -792,6 +770,7 @@ html, body {
     padding: 20px;
     margin: 25px 0;
     border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
 }
 .players-header {
     display: flex;
@@ -837,7 +816,7 @@ html, body {
     cursor: pointer;
     color: #2ecc71;
     font-size: 14px;
-    transition: transform .3s ease, background-color .25s ease, border-color .25s ease;
+    transition: all 0.2s;
     margin-left: 0;
     outline: none;
     user-select: none;
@@ -859,9 +838,6 @@ html, body {
     padding: 5px 3px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
-    /* 独立滚动容器，避免整页跟着重排 */
-    contain: layout paint;
-    overscroll-behavior: contain;
 }
 .player-item {
     display: flex;
@@ -871,7 +847,7 @@ html, body {
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 16px;
     padding: 10px 16px;
-    transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease, border-color .2s ease;
+    transition: all 0.2s ease;
     cursor: pointer;
     outline: none;
     user-select: none;
@@ -924,6 +900,7 @@ html, body {
     padding: 20px;
     margin: 20px 0 25px;
     border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
 }
 .admin-header {
     display: flex;
@@ -965,7 +942,7 @@ html, body {
     border-radius: 16px;
     padding: 12px 18px;
     margin-bottom: 8px;
-    transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease, border-color .2s ease;
+    transition: all 0.2s ease;
     cursor: pointer;
     outline: none;
     user-select: none;
@@ -1026,59 +1003,5 @@ html, body {
     .admin-avatar {
         width: 48px;
         height: 48px;
-    }
-}
-
-
-/* ============ 低配设备优化补丁（不改动任何动画与功能） ============ */
-
-/* 1. 屏幕外区块跳过渲染：滚动时只画当前可见的部分 */
-.players-section,
-.admin-section,
-.feature,
-.qun-box {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 260px;
-}
-
-/* 2. 弹层/面板动画不带动整页布局 */
-.music-player {
-    will-change: transform, opacity;
-}
-.music-float-ball {
-    will-change: transform;
-}
-
-/* 3. 低性能回退：把开销最大的 backdrop-filter 玻璃模糊换成等效半透明浅色玻璃 */
-html.perf-low .core,
-html.perf-low .players-section,
-html.perf-low .admin-section,
-html.perf-low .music-player,
-html.perf-low .status-box,
-html.perf-low .ip-text {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    background: rgba(255, 255, 255, 0.18);
-}
-html.perf-low .core {
-    background: rgba(255, 255, 255, 0.14);
-}
-html.perf-low .music-player {
-    background: rgba(255, 255, 255, 0.22);
-}
-/* 低性能时把装饰性阴影降一档，观感基本不变 */
-html.perf-low .music-float-ball,
-html.perf-low .core,
-html.perf-low .music-player {
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
-}
-html.perf-low .header h1 {
-    text-shadow: 0 0 8px rgba(46, 204, 113, 0.4);
-}
-
-/* 4. 系统开启「减少动态效果」时，仅停止浮动/旋转这类持续自转，保留交互过渡 */
-@media (prefers-reduced-motion: reduce) {
-    .music-float-ball {
-        animation: none;
     }
 }
