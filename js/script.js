@@ -90,7 +90,7 @@
     function updateProgress() {
         if (!audioPlayer.duration) return;
         const p = (audioPlayer.currentTime / audioPlayer.duration) * 100;
-        progress.style.transform = 'scaleX(' + (p / 100) + ')';
+        progress.style.width = p + '%';
         currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
     }
 
@@ -134,9 +134,8 @@
         try {
             bgMusic.pause();
             currentIndex = index;
-            resultsList.querySelectorAll('.song-item.active').forEach(i => i.classList.remove('active'));
-            const activeItem = resultsList.querySelector(`.song-item[data-index="${index}"]`);
-            if (activeItem) activeItem.classList.add('active');
+            document.querySelectorAll('.song-item').forEach(i => i.classList.remove('active'));
+            document.querySelectorAll(`.song-item[data-index="${index}"]`).forEach(i => i.classList.add('active'));
             
             const songName = song.name || '未知歌曲';
             const artistName = song.artistsname || (song.artists ? song.artists.map(a => a.name).join('/') : '未知歌手');
@@ -404,7 +403,7 @@
         let pos = (clientX - rect.left) / rect.width;
         pos = Math.min(1, Math.max(0, pos));
         if (audioPlayer.duration) audioPlayer.currentTime = pos * audioPlayer.duration;
-        progress.style.transform = 'scaleX(' + pos + ')';
+        progress.style.width = (pos * 100) + '%';
     }
 
     const MAIN_IP = "rzmc.cc.cd", SUB_IP = "rzmc.owo.vin";
@@ -587,17 +586,9 @@
 
     function init() {
         bgMusic.volume = 0.5;
-        // 延迟到页面渲染空闲后再尝试播放，避免和首屏绘制抢 CPU/带宽
-        const startBgMusic = () => {
-            bgMusic.play().catch(() => {
-                document.body.addEventListener('click', () => bgMusic.play(), { once: true });
-            });
-        };
-        if ('requestIdleCallback' in window) {
-            requestIdleCallback(startBgMusic, { timeout: 2500 });
-        } else {
-            window.addEventListener('load', () => setTimeout(startBgMusic, 600), { once: true });
-        }
+        bgMusic.play().catch(() => {
+            document.body.addEventListener('click', () => bgMusic.play(), { once: true });
+        });
         
         searchBtn.addEventListener('click', () => performSearch());
         searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(); });
@@ -667,34 +658,5 @@
         }, 30000);
     }
 
-    // 低配设备自适应：首屏绘制完成后采样 1 秒帧率，低于 45fps 则降级玻璃模糊
-    function detectLowPerf() {
-        const nav = navigator;
-        const cores = nav.hardwareConcurrency || 4;
-        const mem = nav.deviceMemory || 4;
-        const weakDevice = cores <= 4 || mem <= 3;
-        let frames = 0;
-        const start = performance.now();
-        const tick = () => {
-            frames++;
-            const elapsed = performance.now() - start;
-            if (elapsed < 1000) {
-                requestAnimationFrame(tick);
-                return;
-            }
-            const fps = frames * 1000 / elapsed;
-            if (weakDevice || fps < 45) {
-                document.documentElement.classList.add('perf-low');
-            }
-        };
-        requestAnimationFrame(tick);
-    }
-
     init();
-
-    if (document.readyState === 'complete') {
-        detectLowPerf();
-    } else {
-        window.addEventListener('load', () => setTimeout(detectLowPerf, 200), { once: true });
-    }
 })();
